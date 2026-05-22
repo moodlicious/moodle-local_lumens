@@ -26,6 +26,6 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_lumens';
 $plugin->release = '0.0.1';
-$plugin->version = 2026052200;
+$plugin->version = 2026052201;
 $plugin->requires = 2025100601;
 $plugin->maturity = MATURITY_ALPHA;

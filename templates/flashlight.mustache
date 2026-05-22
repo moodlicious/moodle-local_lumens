@@ -1,0 +1,72 @@
+<div id="local_lumens_flashlight" aria-hidden="true"></div>
+
+<style>
+    #local_lumens_flashlight {
+        --flashlight-x: 50vw;
+        --flashlight-y: 50vh;
+        --flashlight-size: 12.5vmax;
+        position: fixed;
+        inset: 0;
+        z-index: 9999999999;
+        pointer-events: none;
+        background: radial-gradient(
+            circle var(--flashlight-size) at var(--flashlight-x)
+                var(--flashlight-y),
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 0) 5%,
+            rgba(0, 0, 0, 0.95) 100%
+        );
+    }
+</style>
+
+<script>
+    (() => {
+        const flashlight = document.querySelector("#local_lumens_flashlight");
+        if (!flashlight || !(flashlight instanceof HTMLDivElement)) return;
+
+        const storage = {
+            key: "local_lumens-flashlight-position",
+            default: {x: null, y: null},
+            storage: window.sessionStorage,
+            get() {
+                try {
+                    const position = this.storage.getItem(this.key);
+                    if (!position) return this.default;
+
+                    const {x, y} = JSON.parse(position);
+                    if (!Number.isFinite(x) || !Number.isFinite(y))
+                        return this.default;
+
+                    return {x, y};
+                } catch (error) {
+                    return this.default;
+                }
+            },
+            set(x, y) {
+                this.storage.setItem(this.key, JSON.stringify({x, y}));
+            },
+        };
+
+        const setXY = (x, y) => {
+            if (x) flashlight.style.setProperty("--flashlight-x", `${x}px`);
+            if (y) flashlight.style.setProperty("--flashlight-y", `${y}px`);
+        };
+
+        let {x: lastX, y: lastY} = storage.get();
+        setXY(lastX, lastY);
+
+        const update = (e) => {
+            const {clientX: x, clientY: y} = e;
+            ((lastX = x), (lastY = y));
+
+            setXY(x, y);
+        };
+
+        document.addEventListener("mousemove", update);
+
+        navigation.addEventListener("navigate", (e) => {
+            console.log("Yo");
+            storage.set(lastX, lastY);
+        });
+    })();
+</script>
