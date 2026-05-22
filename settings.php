@@ -28,9 +28,14 @@ defined('MOODLE_INTERNAL') || die();
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_lumens_settings', new lang_string('pluginname', 'local_lumens'));
 
-    // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedIf
     if ($ADMIN->fulltree) {
-        // phpcs:ignore moodle.Commenting.TodoComment
-        // TODO: Define actual plugin settings page and add it to the tree - {@link https://docs.moodle.org/dev/Admin_settings}.
+        $settings->add(new admin_setting_configcheckbox(
+            'local_lumens/enabled',
+            new lang_string('settings:enabled', 'local_lumens'),
+            new lang_string('settings:enabled_desc', 'local_lumens'),
+            '0'
+        ));
     }
+
+    $ADMIN->add('localplugins', $settings);
 }

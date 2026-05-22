@@ -16,6 +16,7 @@
 
 namespace local_lumens\local;
 
+use core\context\system;
 use core\hook\output\after_standard_main_region_html_generation;
 use local_lumens\output\flashlight;
 
@@ -36,6 +37,15 @@ class hook_callbacks {
         after_standard_main_region_html_generation $hook,
     ): void {
         global $OUTPUT;
+
+        if (!get_config('local_lumens', 'enabled')) {
+            return;
+        }
+
+        if (!has_capability('local/lumens:use', system::instance())) {
+            return;
+        }
+
         $hook->add_html($OUTPUT->render(new flashlight()));
     }
 }

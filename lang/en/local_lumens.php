@@ -28,3 +28,5 @@ defined('MOODLE_INTERNAL') || die();
 $string['lumens:use'] = 'Use Lumens';
 $string['pluginname'] = 'Lumens';
 $string['privacy:metadata'] = 'Lumens does not store any personal data';
+$string['settings:enabled'] = 'Enable Lumens';
+$string['settings:enabled_desc'] = 'Enables the super duper energy saving mode for users, significantly reducing visibility by making only the area around the cursor visible';

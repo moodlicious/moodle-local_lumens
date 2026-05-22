@@ -16,7 +16,6 @@
 
 namespace local_lumens\output;
 
-use core\context\system;
 use core\output\named_templatable;
 use core\output\renderable;
 use core\output\renderer_base;
@@ -36,7 +35,6 @@ class flashlight implements named_templatable, renderable {
 
     #[\Override]
     public function get_template_name(renderer_base $renderer): string {
-        $enabled = has_capability('local/lumens:use', system::instance());
-        return $enabled ? 'local_lumens/flashlight' : 'local_lumens/empty';
+        return 'local_lumens/flashlight';
     }
 }
