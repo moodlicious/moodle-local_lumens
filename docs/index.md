@@ -4,7 +4,7 @@
 
 Good for OLED screens. Mostly silly. No regrets.
 
-![Screenshot](screenshot.png)
+![Screenshot](./screenshot.png)
 
 ## Pages
 
