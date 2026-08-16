@@ -1,0 +1,7 @@
+{
+    "name": "moodlicious/moodle-local_lumens",
+    "description": "Super duper energy saving mode for Moodle. Flashlight overlay. Darkens page except cursor area. Good for OLED.",
+    "type": "moodle-local",
+    "license": "GPL-3.0-or-later",
+    "require": {}
+}
